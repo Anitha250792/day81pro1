@@ -1,0 +1,10 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h3>Books by {{ author.name }}</h3>
+<p>{{ author.bio }}</p>
+<ul class="list-group mt-3">
+  {% for book in author.books.all %}
+  <li class="list-group-item">{{ book.title }} – ₹{{ book.price }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

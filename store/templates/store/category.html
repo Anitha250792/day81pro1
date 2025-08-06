@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h3>Books in "{{ category.name }}"</h3>
+<ul class="list-group mt-3">
+  {% for book in category.books.all %}
+  <li class="list-group-item">
+    {{ book.title }} by <a href="{% url 'author_books' book.author.id %}">{{ book.author.name }}</a> – ₹{{ book.price }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

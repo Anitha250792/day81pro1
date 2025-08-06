@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 class="mb-4">All Books</h2>
+<div class="row">
+  {% for book in books %}
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ book.title }}</h5>
+        <p class="card-text">Price: ₹{{ book.price }}</p>
+        <p class="card-text">Author: <a href="{% url 'author_books' book.author.id %}">{{ book.author.name }}</a></p>
+        <p>Categories:
+          {% for cat in book.categories.all %}
+            <a href="{% url 'category_books' cat.id %}" class="badge bg-success">{{ cat.name }}</a>
+          {% endfor %}
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
